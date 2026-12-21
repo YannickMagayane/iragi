@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+<title id="title">Scans : temps médian et mémoire Python</title>
+<desc id="desc">Temps médian en millisecondes et pic d&#x27;allocation Python des scans Iragi standard et en flux, comparés à une simple lecture pandas, sur le CSV et un onglet Excel.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700}.subtitle{font-size:13px;fill:#475569}.label{font-size:13px}.value{font-size:12px;font-weight:700}.note{font-size:11px;fill:#475569}</style>
+<text class="title" x="24" y="40">Scans : temps médian et mémoire Python</text>
+<text class="subtitle" x="24" y="64">Iragi 0.6.4 · livrable v0.7.2 · médiane de plusieurs exécutions locales</text>
+<line x1="330.0" y1="88" x2="330.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="330.0" y="318" text-anchor="middle">0</text>
+<line x1="565.0" y1="88" x2="565.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="565.0" y="318" text-anchor="middle">250</text>
+<line x1="800.0" y1="88" x2="800.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="800.0" y="318" text-anchor="middle">500</text>
+<text class="label" x="318" y="114" text-anchor="end">CSV 2 500 lignes — scan Iragi standard</text>
+<rect x="330" y="101" width="45.5" height="22" rx="3" fill="#1e3a8a"/>
+<text class="value" x="383.5" y="114">48 ms · 1,1 Mio</text>
+<text class="label" x="318" y="148" text-anchor="end">CSV 2 500 lignes — scan Iragi en flux</text>
+<rect x="330" y="135" width="69.2" height="22" rx="3" fill="#0284c7"/>
+<text class="value" x="407.2" y="148">74 ms · 2,1 Mio</text>
+<text class="label" x="318" y="182" text-anchor="end">CSV 2 500 lignes — lecture pandas seule</text>
+<rect x="330" y="169" width="11.5" height="22" rx="3" fill="#94a3b8"/>
+<text class="value" x="349.5" y="182">12 ms · 2,2 Mio</text>
+<text class="label" x="318" y="216" text-anchor="end">Excel 1 000 lignes — scan Iragi standard</text>
+<rect x="330" y="203" width="210.4" height="22" rx="3" fill="#1e3a8a"/>
+<text class="value" x="548.4" y="216">224 ms · 2,8 Mio</text>
+<text class="label" x="318" y="250" text-anchor="end">Excel 1 000 lignes — scan Iragi en flux</text>
+<rect x="330" y="237" width="191.5" height="22" rx="3" fill="#0284c7"/>
+<text class="value" x="529.5" y="250">204 ms · 2,5 Mio</text>
+<text class="label" x="318" y="284" text-anchor="end">Excel 1 000 lignes — lecture pandas seule</text>
+<rect x="330" y="271" width="89.6" height="22" rx="3" fill="#94a3b8"/>
+<text class="value" x="427.6" y="284">95 ms · 2,8 Mio</text>
+<text class="note" x="24" y="352">Axe : millisecondes, plus court = plus rapide. Mio : pic tracemalloc (allocations Python uniquement).</text>
+</svg>

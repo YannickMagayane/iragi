@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+<title id="title">PDF et nettoyage : temps médian</title>
+<desc id="desc">Temps médian de l&#x27;extraction PDF, et du nettoyage par règles métier comparé à auto_clean d&#x27;Iragi.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700}.subtitle{font-size:13px;fill:#475569}.label{font-size:13px}.value{font-size:12px;font-weight:700}.note{font-size:11px;fill:#475569}</style>
+<text class="title" x="24" y="40">PDF et nettoyage : temps médian</text>
+<text class="subtitle" x="24" y="64">Iragi 0.6.4 · livrable v0.7.2 · médiane de plusieurs exécutions locales</text>
+<line x1="330.0" y1="88" x2="330.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="330.0" y="318" text-anchor="middle">0</text>
+<line x1="565.0" y1="88" x2="565.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="565.0" y="318" text-anchor="middle">1 000</text>
+<line x1="800.0" y1="88" x2="800.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="800.0" y="318" text-anchor="middle">2 000</text>
+<text class="label" x="318" y="114" text-anchor="end">PDF — 22 tableaux extraits</text>
+<rect x="330" y="101" width="225.1" height="22" rx="3" fill="#1e3a8a"/>
+<text class="value" x="563.1" y="114">958 ms</text>
+<text class="label" x="318" y="148" text-anchor="end">PDF — extraction complète (9 pages)</text>
+<rect x="330" y="135" width="226.0" height="22" rx="3" fill="#0284c7"/>
+<text class="value" x="564.0" y="148">962 ms</text>
+<text class="label" x="318" y="182" text-anchor="end">CSV commandes — règles métier</text>
+<rect x="330" y="169" width="121.1" height="22" rx="3" fill="#187A5A"/>
+<text class="value" x="459.1" y="182">515 ms</text>
+<text class="label" x="318" y="216" text-anchor="end">CSV commandes — auto_clean</text>
+<rect x="330" y="203" width="4.2" height="22" rx="3" fill="#94a3b8"/>
+<text class="value" x="342.2" y="216">18 ms</text>
+<text class="label" x="318" y="250" text-anchor="end">Excel / 01_Ventes — règles métier</text>
+<rect x="330" y="237" width="39.1" height="22" rx="3" fill="#187A5A"/>
+<text class="value" x="377.1" y="250">166 ms</text>
+<text class="label" x="318" y="284" text-anchor="end">Excel / 01_Ventes — auto_clean</text>
+<rect x="330" y="271" width="2.6" height="22" rx="3" fill="#94a3b8"/>
+<text class="value" x="340.6" y="284">11 ms</text>
+<text class="note" x="24" y="352">Axe : millisecondes, plus court = plus rapide.</text>
+</svg>

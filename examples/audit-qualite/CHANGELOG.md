@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 0.7.2 — 2026-12-21
+
+Moteur inchangé : Iragi 0.6.4.
+
+### Ajouté
+- Graphiques SVG accessibles du benchmark (`benchmarks/benchmark_scans.svg`,
+  `benchmark_pdf_remediation.svg`, `benchmark_scores.svg`), affichés dans le README, avec des
+  graduations arrondies et un axe tronqué signalé.
+- `AMELIORATIONS.md` : bilan des améliorations depuis la version 0.6.4.
+- `CONTRIBUTORS.md` : contributeurs du livrable et leurs rôles.
+- 2 tests de plus (38 au total) : validité et accessibilité des SVG, graduations.
+
 ## 0.7.1 — 2026-12-21
 
 Moteur inchangé : Iragi 0.6.4.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+<title id="title">Score qualité Iragi après nettoyage</title>
+<desc id="desc">Score qualité Iragi sur 100 de chaque table brute, après auto_clean et après les règles métier.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700}.subtitle{font-size:13px;fill:#475569}.label{font-size:13px}.value{font-size:12px;font-weight:700}.note{font-size:11px;fill:#475569}</style>
+<text class="title" x="24" y="40">Score qualité Iragi après nettoyage</text>
+<text class="subtitle" x="24" y="64">Iragi 0.6.4 · livrable v0.7.2 · médiane de plusieurs exécutions locales</text>
+<line x1="330.0" y1="88" x2="330.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="330.0" y="318" text-anchor="middle">96,0</text>
+<line x1="565.0" y1="88" x2="565.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="565.0" y="318" text-anchor="middle">98,0</text>
+<line x1="800.0" y1="88" x2="800.0" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+<text class="note" x="800.0" y="318" text-anchor="middle">100,0</text>
+<text class="label" x="318" y="114" text-anchor="end">CSV commandes — brut</text>
+<rect x="330" y="101" width="309.0" height="22" rx="3" fill="#C65345"/>
+<text class="value" x="647.0" y="114">98,63 / 100</text>
+<text class="label" x="318" y="148" text-anchor="end">CSV commandes — auto_clean</text>
+<rect x="330" y="135" width="351.3" height="22" rx="3" fill="#94a3b8"/>
+<text class="value" x="689.3" y="148">98,99 / 100</text>
+<text class="label" x="318" y="182" text-anchor="end">CSV commandes — règles métier</text>
+<rect x="330" y="169" width="433.6" height="22" rx="3" fill="#187A5A"/>
+<text class="value" x="771.6" y="182">99,69 / 100</text>
+<text class="label" x="318" y="216" text-anchor="end">Excel / 01_Ventes — brut</text>
+<rect x="330" y="203" width="172.7" height="22" rx="3" fill="#C65345"/>
+<text class="value" x="510.7" y="216">97,47 / 100</text>
+<text class="label" x="318" y="250" text-anchor="end">Excel / 01_Ventes — auto_clean</text>
+<rect x="330" y="237" width="164.5" height="22" rx="3" fill="#94a3b8"/>
+<text class="value" x="502.5" y="250">97,40 / 100</text>
+<text class="label" x="318" y="284" text-anchor="end">Excel / 01_Ventes — règles métier</text>
+<rect x="330" y="271" width="470.0" height="22" rx="3" fill="#187A5A"/>
+<text class="value" x="808.0" y="284">100,00 / 100</text>
+<text class="note" x="24" y="352">Axe tronqué : de 96 à 100, pour rendre visibles des écarts de moins d&#x27;un point. Plus long = meilleur.</text>
+</svg>
