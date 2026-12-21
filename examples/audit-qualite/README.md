@@ -1,10 +1,13 @@
 # Audit qualité multi-sources avec Iragi
 
-Livrable **v0.7.1** — moteur [Iragi](https://github.com/YannickMagayane/iragi) **0.6.4** (version épinglée).
+Livrable **v0.7.2** — moteur [Iragi](https://github.com/YannickMagayane/iragi) **0.6.4** (version épinglée).
 
 Audit reproductible de trois fichiers hétérogènes — un CSV de commandes, un classeur Excel
 de 6 onglets, un recueil PDF de tableaux : profilage, contrats métier, réconciliation
 inter-sources, remédiation par règles métier, benchmark et rapports.
+
+Le bilan des améliorations depuis la version initiale est dans [`AMELIORATIONS.md`](AMELIORATIONS.md),
+le détail par version dans [`CHANGELOG.md`](CHANGELOG.md), les contributeurs dans [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
 
 ## Résultats en bref
 
@@ -30,9 +33,10 @@ après extraction numérique — il manque une table de correspondance métier.
 
 ## Démarrage rapide
 
-Ce livrable vit dans `examples/audit-qualite/` du dépôt Iragi. Toutes les commandes se lancent
-**depuis ce dossier** (`cd examples/audit-qualite`) : son package `bin` est distinct du dossier
-`bin/` de la bibliothèque, et ses tests ne font pas partie de la suite `pytest` de la bibliothèque.
+Ce livrable vit dans [`examples/audit-qualite/`](https://github.com/YannickMagayane/iragi/tree/main/examples/audit-qualite)
+du dépôt Iragi. Toutes les commandes se lancent **depuis ce dossier** (`cd examples/audit-qualite`) :
+son package `bin` est distinct du dossier `bin/` de la bibliothèque, et ses tests ne font pas partie
+de la suite `pytest` de la bibliothèque.
 
 Créer l'environnement une fois (Python 3.10 ou plus récent) :
 
@@ -41,7 +45,10 @@ python -m venv .venv
 .venv/bin/python -m pip install "iragi[all]==0.6.4" pandas pyarrow matplotlib nbformat nbconvert ipykernel openpyxl
 ```
 
-Puis :
+Les mesures publiées ont été faites avec Iragi 0.6.4 ; la 0.6.5 ne modifie que la documentation et
+donne les mêmes résultats.
+
+Puis, depuis ce dossier :
 
 ```bash
 .venv/bin/python -m bin.build_notebook        # régénérer le notebook
@@ -69,7 +76,7 @@ accès réseau au premier lancement. Une exécution complète dure environ 40 se
 | 3 | PDF : métadonnées, détection de scan, 22 tableaux extraits et notés | — |
 | 4 | Réconciliation `reconcile_multi` sur les clés brutes puis normalisées | — |
 | 5 | `batch_analyze` sur les 8 sources, export consolidé | `rapport_qualite_consolide.json`, `.html`, `rapport_qualite_lignes.json` |
-| 6 | Benchmark local | `benchmark_performance.png`, `benchmark_resultats.json` |
+| 6 | Benchmark local | `benchmark_performance.png`, `benchmark_resultats.json`, `benchmarks/*.svg` |
 | 7 | Remédiation par règles métier et ré-audit | `donnees_nettoyees/`, `rapport_remediation.json` |
 | — | Planche de synthèse | `rapport_professionnel_iragi.png` |
 
@@ -115,29 +122,35 @@ Les lignes corrigées prennent le statut `CORRIGE`. Fichiers produits dans `donn
 `bin/benchmark_performance.py` mesure, sur la machine locale, chaque opération 3 fois sans
 traçage (médiane conservée), puis une fois sous `tracemalloc` pour le pic d'allocation Python.
 Les mesures brutes et leur contexte (versions, plateforme, nombre de CPU) sont enregistrés dans
-`benchmark_resultats.json`.
+`benchmark_resultats.json`, et trois graphiques SVG accessibles sont produits dans `benchmarks/` :
+
+![Scans : temps médian et mémoire Python](benchmarks/benchmark_scans.svg)
+
+![PDF et nettoyage : temps médian](benchmarks/benchmark_pdf_remediation.svg)
+
+![Score qualité Iragi après nettoyage](benchmarks/benchmark_scores.svg)
 
 Mesures du 21/12/2026 (Python 3.14.4, pandas 3.1.1, Linux x86_64, 16 CPU) :
 
 | Opération | Temps médian | Pic Python tracé |
 |---|---:|---:|
-| CSV 2 500 lignes — scan Iragi standard | 54 ms | 1,1 Mio |
-| CSV — scan Iragi en flux | 78 ms | 2,1 Mio |
-| CSV — lecture pandas seule | 22 ms | 2,2 Mio |
-| Excel 01_Ventes 1 000 lignes — scan standard | 322 ms | 2,8 Mio |
-| Excel — scan en flux | 285 ms | 1,9 Mio |
-| Excel — lecture pandas seule | 96 ms | 2,8 Mio |
-| PDF — extraction des 22 tableaux | 977 ms | 35,7 Mio |
-| PDF — extraction complète (texte, métadonnées, tableaux) | 1 184 ms | 38,1 Mio |
+| CSV 2 500 lignes — scan Iragi standard | 48 ms | 1,1 Mio |
+| CSV — scan Iragi en flux | 74 ms | 2,1 Mio |
+| CSV — lecture pandas seule | 12 ms | 2,2 Mio |
+| Excel 01_Ventes 1 000 lignes — scan standard | 224 ms | 2,8 Mio |
+| Excel — scan en flux | 204 ms | 2,5 Mio |
+| Excel — lecture pandas seule | 95 ms | 2,8 Mio |
+| PDF — extraction des 22 tableaux | 958 ms | 35,7 Mio |
+| PDF — extraction complète (texte, métadonnées, tableaux) | 962 ms | 38,1 Mio |
 
 Nettoyage de la même table brute — règles métier contre `auto_clean` d'Iragi (imputation par la moyenne) :
 
 | Table | Score brut | `auto_clean` | Règles métier | Temps `auto_clean` | Temps règles |
 |---|---:|---:|---:|---:|---:|
-| CSV commandes | 98,63 | 98,99 | **99,69** | 34 ms | 649 ms |
-| Excel 01_Ventes | 97,47 | 97,40 | **100** | 12 ms | 341 ms |
+| CSV commandes | 98,63 | 98,99 | **99,69** | 18 ms | 515 ms |
+| Excel 01_Ventes | 97,47 | 97,40 | **100** | 11 ms | 166 ms |
 
-`auto_clean` est 20 à 30 fois plus rapide mais ne remplit que les cellules vides : sur le CSV,
+`auto_clean` est environ 15 à 30 fois plus rapide mais ne remplit que les cellules vides : sur le CSV,
 il laisse en place les 65 montants sentinelles et les 197 jetons d'erreur, que les règles métier
 traitent. Les règles sont plus lentes (parcours ligne à ligne), ce qui reste négligeable à cette
 échelle.
@@ -161,6 +174,7 @@ Lecture des chiffres :
 | `rapport_professionnel_iragi.png` | Planche de synthèse (◆ = score de la copie nettoyée). |
 | `benchmark_performance.png` | Benchmark : scans, PDF, remédiation, couverture fonctionnelle. |
 | `benchmark_resultats.json` | Mesures brutes du benchmark et contexte d'exécution. |
+| `benchmarks/*.svg` | Graphiques SVG du benchmark : scans, PDF et nettoyage, scores. |
 
 ## Structure du code
 
@@ -172,8 +186,8 @@ Lecture des chiffres :
 | `bin/remediate.py` | Règles de remédiation, quarantaine, journal, ré-audit. |
 | `bin/build_html_report.py` | Export JSON → rapport HTML et lignes du tableau de bord. |
 | `bin/build_visual_report.py` | Planche PNG, entièrement calculée à partir des résultats. |
-| `bin/benchmark_performance.py` | Benchmark et export des mesures. |
-| `tests/` | 36 tests `unittest` (aucune dépendance supplémentaire). |
+| `bin/benchmark_performance.py` | Benchmark, export des mesures et graphiques SVG. |
+| `tests/` | 38 tests `unittest` (aucune dépendance supplémentaire). |
 
 ## Règles d'interprétation
 

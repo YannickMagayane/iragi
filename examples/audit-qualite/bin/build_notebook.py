@@ -551,11 +551,18 @@ print("💾 Rapport HTML autonome : rapport_qualite_consolide.html · lignes du 
     )
 
     cell_benchmark_code = """\
-from bin.benchmark_performance import plot_benchmark_results, run_benchmarks, write_benchmark_results
+from bin.benchmark_performance import (
+    plot_benchmark_results,
+    run_benchmarks,
+    write_benchmark_results,
+    write_svg_charts,
+)
 
 benchmarks = run_benchmarks()
 image_path = plot_benchmark_results(benchmarks, 'benchmark_performance.png')
 raw_path = write_benchmark_results(benchmarks, 'benchmark_resultats.json')
+svg_paths = write_svg_charts(benchmarks, 'benchmarks')
+print(f\"🖼️ Graphiques SVG : {', '.join(svg_paths)}\")
 print(f"📊 Benchmark Iragi {iragi.__version__} généré : {image_path} · mesures brutes : {raw_path}")
 display(Image(filename=image_path))
 

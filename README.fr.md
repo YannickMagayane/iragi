@@ -51,6 +51,7 @@ L'objectif est de fournir une bibliothèque réutilisable dans des scripts Pytho
 - [Traitement par blocs des gros fichiers (CSV, Excel, PDF)](#traitement-par-blocs-des-gros-fichiers-csv-excel-pdf)
 - [Interface CLI](#interface-cli)
 - [Benchmarks](#benchmarks)
+- [Exemple réel : audit qualité multi-sources](#exemple-réel--audit-qualité-multi-sources)
 - [Rapports](#rapports)
 - [Documentation Sphinx](#documentation-sphinx)
 - [Architecture du projet](#architecture-du-projet)
@@ -494,11 +495,11 @@ La documentation compilée est générée dans `docs/build/html/index.html`.
 
 Le banc d'essai couvre le scan et plusieurs autres fonctions : CSV et JSON Lines de 100 000 lignes, classeur Excel de 25 000 lignes, extraction et parcours d'un PDF de 100 pages, validation de contrats, auto-nettoyage avec quarantaine DLQ et réconciliation de deux sources. Chaque mode reçoit un échauffement puis cinq mesures dans des processus séparés. Le rapport conserve médianes, plages min/max, mesures brutes, nombres de doublons et allocation maximale suivie par Python. Les entrées partagées par une opération sont chargées avant le chronométrage ; le JSON indique les tailles précises des fixtures et l'environnement.
 
-![Graphique comparatif du benchmark](benchmarks/benchmark.svg)
+![Graphique comparatif du benchmark](https://raw.githubusercontent.com/YannickMagayane/iragi/main/benchmarks/benchmark.svg)
 
-![Matrice des fonctionnalités d'Iragi et des outils associés](benchmarks/capabilities_fr.svg)
+![Matrice des fonctionnalités d'Iragi et des outils associés](https://raw.githubusercontent.com/YannickMagayane/iragi/main/benchmarks/capabilities_fr.svg)
 
-![Contrôles d'exactitude sur données de référence](benchmarks/accuracy.svg)
+![Contrôles d'exactitude sur données de référence](https://raw.githubusercontent.com/YannickMagayane/iragi/main/benchmarks/accuracy.svg)
 
 Le score d'exactitude sur données synthétiques est de **100 % (28 contrôles sur 28)** pour cette exécution. Il vérifie des nombres de lignes et de doublons attendus, les échecs de règles, la quarantaine, la réconciliation, les marqueurs des pages PDF et l'égalité du texte normalisé. Ce résultat limité à des fixtures connues ne mesure ni l'exactitude générale, ni le rappel d'anomalies en production, ni la validité du score de qualité pondéré d'Iragi. Les autres outils n'ont pas été installés ou exécutés : aucun score d'exactitude ni temps ne leur est attribué.
 
@@ -532,6 +533,35 @@ La CI exécute pytest. Les commandes `bin/docs`, `python -m build` et `python -m
 
 ---
 
+## Exemple réel : audit qualité multi-sources
+
+[`examples/audit-qualite`](https://github.com/YannickMagayane/iragi/tree/main/examples/audit-qualite) est un audit complet et reproductible de trois sources volontairement
+dégradées : un CSV de 2 500 commandes, un classeur Excel de 5 000 lignes sur six onglets et un PDF de
+22 tableaux. Il enchaîne `scan`, les contrats de données, l'extraction PDF, `reconcile_multi`,
+`batch_analyze` et `auto_clean`, puis compare `auto_clean` à une remédiation par règles métier : les
+valeurs sont reconstruites par des identités vérifiées au centime, les lignes irréparables partent en
+quarantaine motivée et chaque cellule modifiée est journalisée. Les fichiers d'origine ne sont jamais modifiés.
+
+| Source | Score brut | Après `auto_clean` | Après règles métier |
+| --- | ---: | ---: | ---: |
+| CSV commandes (2 500 lignes) | 98,63 | 98,99 | **99,69** |
+| Excel `01_Ventes` (1 000 lignes) | 97,47 | 97,40 | **100** |
+| Les six onglets Excel | 74,62 – 97,63 | — | **100** |
+| PDF (22 tableaux) | 97,08 | — | inchangé (document source) |
+
+1 142 lignes sont mises en quarantaine (toutes déjà marquées `ERREUR` ou `ANOMALIE` à la source) et
+434 cellules corrigées. `auto_clean` est 15 à 30 fois plus rapide, mais ne remplit que les cellules vides :
+les montants sentinelles et les jetons d'erreur lui échappent.
+
+![Score qualité Iragi après nettoyage](https://raw.githubusercontent.com/YannickMagayane/iragi/main/examples/audit-qualite/benchmarks/benchmark_scores.svg)
+
+![Temps médian de l'extraction PDF et du nettoyage](https://raw.githubusercontent.com/YannickMagayane/iragi/main/examples/audit-qualite/benchmarks/benchmark_pdf_remediation.svg)
+
+Mesures faites avec Iragi 0.6.4 sur une seule machine ; détails dans le [README de l'exemple](https://github.com/YannickMagayane/iragi/blob/main/examples/audit-qualite/README.md)
+et le [bilan des améliorations](https://github.com/YannickMagayane/iragi/blob/main/examples/audit-qualite/AMELIORATIONS.md). L'exemple est exclu du package publié.
+
+---
+
 ## Architecture du projet
 
 Le package sépare la lecture et l'analyse des fichiers, l'orchestration et la présentation. `scan`, `pdf` et `reconcile` sont utilisables séparément ; `all` les compose pour les parcours combinés. La CLI expose les API Python publiques.
@@ -545,7 +575,7 @@ iragi/                         package Python installable
 ├── all/                       analyse combinée Scan/PDF et traitements par lots
 └── cli/                       interface en ligne de commande
 tests/                         tests et jeux de données de test
-examples/                      intégrations Python et notebook de démarrage
+examples/                      intégrations Python, notebook de démarrage, audit multi-sources (audit-qualite/)
 benchmarks/                    outil, résultats JSON bruts et graphiques SVG
 docs/source/                   configuration Sphinx, API, guides et graphiques
 bin/                           scripts de build, tests, publication et documentation

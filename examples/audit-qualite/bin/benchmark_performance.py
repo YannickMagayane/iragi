@@ -13,7 +13,9 @@ Each workload is timed several times without tracing (the median is kept),
 then run once more under ``tracemalloc`` for its peak Python allocation.
 ``tracemalloc`` only sees memory allocated through Python, not native buffers,
 so the memory figures are indicative. ``write_benchmark_results`` saves the raw
-figures with the machine context to ``benchmark_resultats.json``.
+figures with the machine context to ``benchmark_resultats.json``, and
+``write_svg_charts`` draws accessible SVG charts (``benchmarks/*.svg``) that
+render directly on GitHub.
 
 The capability grid drawn at the bottom is a qualitative, author-assigned
 assessment (1 to 5). It is not measured and is labelled as such on the chart.
@@ -24,7 +26,9 @@ Example:
 
 from __future__ import annotations
 
+import html
 import json
+import math
 import os
 import platform
 import statistics
@@ -329,8 +333,133 @@ def write_benchmark_results(benchmarks: dict[str, Any], path: str | Path = "benc
     return str(out)
 
 
+SVG_COLORS = {"iragi": "#1e3a8a", "stream": "#0284c7", "pandas": "#94a3b8", "rules": "#187A5A",
+              "auto": "#94a3b8", "raw": "#C65345", "pdf": "#1e3a8a"}
+
+
+def _nice_ceiling(value: float) -> float:
+    """Smallest 1, 2, 2.5 or 5 × 10^k that is ≥ ``value``, for round axis ticks."""
+    if value <= 0:
+        return 1.0
+    magnitude = 10 ** math.floor(math.log10(value))
+    return next(m * magnitude for m in (1, 2, 2.5, 5, 10) if m * magnitude >= value)
+
+
+def _fr_number(value: float, digits: int = 0) -> str:
+    return f"{value:,.{digits}f}".replace(",", " ").replace(".", ",")
+
+
+def _svg_bar_chart(path: Path, title: str, desc: str, subtitle: str,
+                   rows: list[tuple[str, float, str, str]], domain: tuple[float, float], axis_note: str) -> None:
+    """Write one accessible horizontal bar chart; ``rows`` are (label, value, color, value text)."""
+    width, label_w, bar_w, row_h, top = 960, 330, 470, 34, 96
+    height = top + row_h * len(rows) + 70
+    low, high = domain
+    scale = lambda v: label_w + (max(low, min(v, high)) - low) / (high - low) * bar_w  # noqa: E731
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        'role="img" aria-labelledby="title desc">',
+        f'<title id="title">{html.escape(title)}</title>',
+        f'<desc id="desc">{html.escape(desc)}</desc>',
+        '<rect width="100%" height="100%" fill="#f8fafc"/>',
+        "<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700}"
+        ".subtitle{font-size:13px;fill:#475569}.label{font-size:13px}.value{font-size:12px;font-weight:700}"
+        ".note{font-size:11px;fill:#475569}</style>",
+        f'<text class="title" x="24" y="40">{html.escape(title)}</text>',
+        f'<text class="subtitle" x="24" y="64">{html.escape(subtitle)}</text>',
+    ]
+    for tick in (low, (low + high) / 2, high):
+        x = scale(tick)
+        parts.append(f'<line x1="{x:.1f}" y1="{top - 8}" x2="{x:.1f}" y2="{top + row_h * len(rows)}" '
+                     'stroke="#e2e8f0" stroke-width="1"/>')
+        parts.append(f'<text class="note" x="{x:.1f}" y="{top + row_h * len(rows) + 18}" text-anchor="middle">'
+                     f'{_fr_number(tick, 0 if high - low >= 10 else 1)}</text>')
+    for i, (label, value, color, text) in enumerate(rows):
+        y = top + i * row_h
+        x_end = scale(value)
+        parts.append(f'<text class="label" x="{label_w - 12}" y="{y + 18}" text-anchor="end">{html.escape(label)}</text>')
+        parts.append(f'<rect x="{label_w}" y="{y + 5}" width="{max(1.0, x_end - label_w):.1f}" height="{row_h - 12}" '
+                     f'rx="3" fill="{color}"/>')
+        parts.append(f'<text class="value" x="{x_end + 8:.1f}" y="{y + 18}">{html.escape(text)}</text>')
+    parts.append(f'<text class="note" x="24" y="{height - 18}">{html.escape(axis_note)}</text>')
+    parts.append("</svg>")
+    path.write_text("\n".join(parts) + "\n", encoding="utf-8")
+
+
+def write_svg_charts(benchmarks: dict[str, Any], output_dir: str | Path = "benchmarks") -> list[str]:
+    """Write ``benchmark_scans.svg``, ``benchmark_pdf_remediation.svg`` and ``benchmark_scores.svg``.
+
+    Only the workloads present in ``benchmarks`` are drawn; a chart with no data is not written.
+    """
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = f"Iragi {iragi.__version__} · livrable v{__version__} · médiane de plusieurs exécutions locales"
+    written = []
+
+    scans = []
+    for key, name in (("csv", "CSV"), ("excel", "Excel")):
+        bench = benchmarks.get(key)
+        if not bench:
+            continue
+        rows = _fr_number(bench["rows"])
+        for mode, label, color in (("iragi_standard", "scan Iragi standard", SVG_COLORS["iragi"]),
+                                   ("iragi_stream", "scan Iragi en flux", SVG_COLORS["stream"]),
+                                   ("pandas_baseline", "lecture pandas seule", SVG_COLORS["pandas"])):
+            m = bench[mode]
+            scans.append((f"{name} {rows} lignes — {label}", m["time"] * 1000, color,
+                          f"{_fr_number(m['time'] * 1000)} ms · {_fr_number(m['memory'], 1)} Mio"))
+    if scans:
+        path = out / "benchmark_scans.svg"
+        _svg_bar_chart(path, "Scans : temps médian et mémoire Python",
+                       "Temps médian en millisecondes et pic d'allocation Python des scans Iragi standard et en flux, "
+                       "comparés à une simple lecture pandas, sur le CSV et un onglet Excel.",
+                       stamp, scans, (0, _nice_ceiling(max(v for _, v, _, _ in scans) * 1.15)),
+                       "Axe : millisecondes, plus court = plus rapide. Mio : pic tracemalloc (allocations Python uniquement).")
+        written.append(str(path))
+
+    timing = []
+    pdf = benchmarks.get("pdf")
+    if pdf:
+        timing.append((f"PDF — {pdf['tables_extraction']['count']} tableaux extraits",
+                       pdf["tables_extraction"]["time"] * 1000, SVG_COLORS["pdf"],
+                       f"{_fr_number(pdf['tables_extraction']['time'] * 1000)} ms"))
+        timing.append((f"PDF — extraction complète ({pdf['text_metadata']['pages']} pages)",
+                       pdf["text_metadata"]["time"] * 1000, SVG_COLORS["stream"],
+                       f"{_fr_number(pdf['text_metadata']['time'] * 1000)} ms"))
+    for item in benchmarks.get("remediation", []):
+        for mode, label, color in (("business_rules", "règles métier", SVG_COLORS["rules"]),
+                                   ("iragi_auto_clean", "auto_clean", SVG_COLORS["auto"])):
+            t = item[mode]["time"] * 1000
+            timing.append((f"{item['label']} — {label}", t, color, f"{_fr_number(t)} ms"))
+    if timing:
+        path = out / "benchmark_pdf_remediation.svg"
+        _svg_bar_chart(path, "PDF et nettoyage : temps médian",
+                       "Temps médian de l'extraction PDF, et du nettoyage par règles métier comparé à auto_clean d'Iragi.",
+                       stamp, timing, (0, _nice_ceiling(max(v for _, v, _, _ in timing) * 1.15)),
+                       "Axe : millisecondes, plus court = plus rapide.")
+        written.append(str(path))
+
+    scores = []
+    for item in benchmarks.get("remediation", []):
+        for value, label, color in ((item["score_raw"], "brut", SVG_COLORS["raw"]),
+                                    (item["iragi_auto_clean"]["score"], "auto_clean", SVG_COLORS["auto"]),
+                                    (item["business_rules"]["score"], "règles métier", SVG_COLORS["rules"])):
+            scores.append((f"{item['label']} — {label}", value, color, f"{_fr_number(value, 2)} / 100"))
+    if scores:
+        low = max(0.0, float(int(min(v for _, v, _, _ in scores))) - 1)
+        path = out / "benchmark_scores.svg"
+        _svg_bar_chart(path, "Score qualité Iragi après nettoyage",
+                       "Score qualité Iragi sur 100 de chaque table brute, après auto_clean et après les règles métier.",
+                       stamp, scores, (low, 100.0),
+                       f"Axe tronqué : de {_fr_number(low)} à 100, pour rendre visibles des écarts de moins d'un point. "
+                       "Plus long = meilleur.")
+        written.append(str(path))
+    return written
+
+
 if __name__ == "__main__":
     results = run_benchmarks()
     chart = plot_benchmark_results(results)
     raw = write_benchmark_results(results)
-    print(f"Benchmark terminé. Graphique : {chart} · mesures : {raw}")
+    svgs = write_svg_charts(results)
+    print(f"Benchmark terminé. Graphique : {chart} · mesures : {raw} · SVG : {', '.join(svgs)}")

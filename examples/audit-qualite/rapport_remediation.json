@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T23:19:53",
-  "deliverable_version": "0.7.1",
+  "generated_at": "2026-12-21T23:45:16",
+  "deliverable_version": "0.7.2",
   "iragi_version": "0.6.4",
   "rules": "1. **Format normalization** — ``\"34,16 CDF\"`` or ``\"966,79 USD\"`` becomes ``34.16``.\n2. **Error tokens** — spreadsheet errors (``#REF!``, ``#NOM?``…), placeholders\n   (``INCONNU``, ``N/A_ERR``…) and sentinel values (``-999``, ``9.99e15``…) are\n   treated as unknown.\n3. **Reconstruction by business identity** — the files obey exact formulas:\n\n   * orders (CSV): ``Montant_Net_Paye = Prix_Unitaire × Unites × (1 − Remise_Pct) + Frais_Livraison``\n   * transactions (Excel): ``Total_TTC = Montant_HT × (1 + Taux_TVA)``\n\n   When exactly one term of the formula is unknown, it is solved for, then the\n   row is kept only if it satisfies the formula to the cent and the solved value\n   is plausible (positive, integer quantity, rate from the known set).\n4. **Quarantine** — a row with two or more unknown terms, or an unknown field\n   that no formula determines, is moved to the quarantine with its reason.\n5. **Summary sheet** — ``Synthese_Audit`` holds formulas whose values were never\n   computed; they are evaluated on the original sheets and written as values.",
   "files": {

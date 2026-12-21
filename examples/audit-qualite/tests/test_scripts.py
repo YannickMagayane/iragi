@@ -15,7 +15,9 @@ from bin.benchmark_performance import (
     plot_benchmark_results,
     run_benchmarks,
     write_benchmark_results,
+    write_svg_charts,
 )
+from bin.benchmark_performance import _nice_ceiling
 from bin.build_notebook import build_notebook
 from bin.build_visual_report import _column_missing, _plural, _sheet_label
 
@@ -62,6 +64,33 @@ class BenchmarkWithoutFilesTests(unittest.TestCase):
             self.assertEqual(item["business_rules"]["kept"], 21)
             self.assertGreaterEqual(item["business_rules"]["score"], item["score_raw"])
             self.assertIn("score", item["iragi_auto_clean"])
+
+    def test_svg_charts_are_valid_and_accessible(self):
+        import xml.dom.minidom
+
+        benchmarks = {
+            "csv": {"rows": 10, **{m: {"time": 0.05, "memory": 1.0}
+                                   for m in ("iragi_standard", "iragi_stream", "pandas_baseline")}},
+            "remediation": [{"label": "T", "rows": 10, "score_raw": 97.5,
+                             "iragi_auto_clean": {"time": 0.01, "memory": 1.0, "score": 97.4},
+                             "business_rules": {"time": 0.3, "memory": 1.0, "score": 100.0}}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = write_svg_charts(benchmarks, tmp)
+            self.assertEqual([Path(p).name for p in paths],
+                             ["benchmark_scans.svg", "benchmark_pdf_remediation.svg", "benchmark_scores.svg"])
+            for path in paths:
+                svg = xml.dom.minidom.parse(path).documentElement
+                self.assertEqual(svg.getAttribute("role"), "img")
+                self.assertTrue(svg.getElementsByTagName("title"))
+                self.assertTrue(svg.getElementsByTagName("desc"))
+            self.assertEqual(write_svg_charts({"market_matrix": {}}, Path(tmp, "vide")), [])
+
+    def test_nice_ceiling(self):
+        self.assertEqual(_nice_ceiling(370), 500)
+        self.assertEqual(_nice_ceiling(1362), 2000)
+        self.assertEqual(_nice_ceiling(185), 200)
+        self.assertEqual(_nice_ceiling(0), 1.0)
 
     def test_results_are_saved_with_their_context(self):
         with tempfile.TemporaryDirectory() as tmp:

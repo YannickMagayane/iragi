@@ -140,7 +140,7 @@
   "meta": [
     {
       "label": "Généré par",
-      "value": "bin/build_html_report.py v0.7.1"
+      "value": "bin/build_html_report.py v0.7.2"
     },
     {
       "label": "Entrée",
@@ -156,11 +156,11 @@
     },
     {
       "label": "Audit du",
-      "value": "2026-12-21T23:19:17.262056"
+      "value": "2026-12-21T23:44:46.987351"
     },
     {
       "label": "Construit le",
-      "value": "2026-12-21T23:19:53"
+      "value": "2026-12-21T23:45:16"
     }
   ]
 }
