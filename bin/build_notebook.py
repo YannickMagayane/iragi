@@ -541,8 +541,9 @@ print("💾 Rapport HTML autonome : rapport_qualite_consolide.html · lignes du 
     cells.append(
         nbf.v4.new_markdown_cell(
             "## 📈 Étape 6 : Benchmarks de Performance & Comparaison Marché\n"
-            "Comparaison de la vitesse, de l'empreinte mémoire vive (RAM) et de la maturité fonctionnelle d'Iragi {{IRAGI_VERSION}} face à l'écosystème open-source :\n"
-            "- **Vitesse d'exécution** : In-Memory vs Streaming (CSV, Excel, PDF).\n"
+            "Mesures locales d'Iragi {{IRAGI_VERSION}} et de la remédiation, puis positionnement fonctionnel :\n"
+            "- **Vitesse d'exécution** (médiane de 3 exécutions) : scan standard vs flux vs pandas (CSV, Excel), extraction PDF.\n"
+            "- **Remédiation** : règles métier (`bin.remediate`) vs `auto_clean` d'Iragi (imputation par la moyenne) — temps et score atteint.\n"
             "- **Allocation Python tracée (`tracemalloc`)** : mesure indicative, distincte de la RAM native totale du processus.\n"
             "- **Matrice fonctionnelle** : Iragi vs Great Expectations vs Pandera vs YData Profiling vs DuckDB — "
             "appréciation qualitative de l'auteur, **non mesurée**."
@@ -550,11 +551,12 @@ print("💾 Rapport HTML autonome : rapport_qualite_consolide.html · lignes du 
     )
 
     cell_benchmark_code = """\
-from bin.benchmark_performance import run_benchmarks, plot_benchmark_results
+from bin.benchmark_performance import plot_benchmark_results, run_benchmarks, write_benchmark_results
 
 benchmarks = run_benchmarks()
 image_path = plot_benchmark_results(benchmarks, 'benchmark_performance.png')
-print(f"📊 Benchmark Iragi {iragi.__version__} généré : {image_path}")
+raw_path = write_benchmark_results(benchmarks, 'benchmark_resultats.json')
+print(f"📊 Benchmark Iragi {iragi.__version__} généré : {image_path} · mesures brutes : {raw_path}")
 display(Image(filename=image_path))
 
 print("\\n--- Mesures locales (temps médian et allocation Python tracée) ---")
@@ -569,6 +571,20 @@ for workload in ('csv', 'excel', 'pdf'):
         extras = ', '.join(f"{k}={v}" for k, v in metrics.items() if k not in {'time', 'memory'})
         suffix = f", {extras}" if extras else ''
         print(f"  {mode}: {metrics['time']:.3f} s, {metrics['memory']:.2f} MiB tracés{suffix}")
+
+print("\\n--- Nettoyage : règles métier vs iragi auto_clean (même table brute) ---")
+display(pd.DataFrame([
+    {
+        'Table': item['label'],
+        'Score brut': item['score_raw'],
+        'Score auto_clean': item['iragi_auto_clean']['score'],
+        'Score règles métier': item['business_rules']['score'],
+        'Temps auto_clean (ms)': round(item['iragi_auto_clean']['time'] * 1000, 1),
+        'Temps règles métier (ms)': round(item['business_rules']['time'] * 1000, 1),
+        'Lignes en quarantaine': item['business_rules']['quarantined'],
+    }
+    for item in benchmarks.get('remediation', [])
+]))
 """
     cells.append(nbf.v4.new_code_cell(cell_benchmark_code))
 
