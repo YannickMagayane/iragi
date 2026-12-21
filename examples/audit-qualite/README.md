@@ -30,7 +30,18 @@ après extraction numérique — il manque une table de correspondance métier.
 
 ## Démarrage rapide
 
-Depuis la racine du projet, avec l'environnement `.venv` (Python 3.14) :
+Ce livrable vit dans `examples/audit-qualite/` du dépôt Iragi. Toutes les commandes se lancent
+**depuis ce dossier** (`cd examples/audit-qualite`) : son package `bin` est distinct du dossier
+`bin/` de la bibliothèque, et ses tests ne font pas partie de la suite `pytest` de la bibliothèque.
+
+Créer l'environnement une fois (Python 3.10 ou plus récent) :
+
+```bash
+python -m venv .venv
+.venv/bin/python -m pip install "iragi[all]==0.6.4" pandas pyarrow matplotlib nbformat nbconvert ipykernel openpyxl
+```
+
+Puis :
 
 ```bash
 .venv/bin/python -m bin.build_notebook        # régénérer le notebook
