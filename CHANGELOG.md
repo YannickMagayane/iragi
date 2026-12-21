@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.5 — Documentation and examples update (2026-12-21)
+
+No change to the library code: 0.6.5 behaves exactly like 0.6.4.
+
+- Add `examples/audit-qualite`, a complete multi-source quality audit (CSV, six-sheet Excel, PDF) with business-rule remediation, quarantine, a correction log, a benchmark against `auto_clean` and accessible SVG charts. It is excluded from the sdist and wheel.
+- Fix the benchmark charts on the PyPI project page: README images now use absolute URLs instead of repository-relative paths.
+- Document the audit example and its measured results in the English and French READMEs.
+
 ## 0.6.4 — Benchmark and workflow update (2026-11-17)
 
 - Expand the reproducible benchmark to cover CSV, JSON Lines, Excel and PDF workloads, contract validation, auto-clean with DLQ quarantine, and two-source reconciliation.

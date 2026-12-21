@@ -54,6 +54,7 @@ Engineered for seamless integration into standalone Python scripts, Django appli
 - [Command Line Interface (CLI)](#command-line-interface-cli)
 - [Technology Foundation & Potential](#technology-foundation--potential)
 - [Benchmarks](#benchmarks)
+- [Real-World Example: Multi-Source Quality Audit](#real-world-example-multi-source-quality-audit)
 - [Project Architecture](#project-architecture)
 - [Changelog](#changelog)
 - [Contributing](#contributing)
@@ -486,11 +487,11 @@ Iragi uses a Python stack that includes:
 
 The reproducible suite covers more than file scans: 100,000-row CSV and JSON Lines fixtures, a 25,000-row Excel workbook, 100-page PDF extraction and iteration, contract validation, auto-clean with DLQ quarantine, and two-source reconciliation. It runs one warm-up and five timed samples per mode in separate processes, then records medians, ranges, raw samples, duplicate counts, and Python-traced peak allocation. Inputs shared with an operation are loaded before timing; the JSON records the exact fixture sizes and environment.
 
-![Benchmark comparison chart](benchmarks/benchmark.svg)
+![Benchmark comparison chart](https://raw.githubusercontent.com/YannickMagayane/iragi/main/benchmarks/benchmark.svg)
 
-![Iragi and related tools feature matrix](benchmarks/capabilities_en.svg)
+![Iragi and related tools feature matrix](https://raw.githubusercontent.com/YannickMagayane/iragi/main/benchmarks/capabilities_en.svg)
 
-![Known-answer correctness checks](benchmarks/accuracy.svg)
+![Known-answer correctness checks](https://raw.githubusercontent.com/YannickMagayane/iragi/main/benchmarks/accuracy.svg)
 
 The fixture-based exactness score is **100% (28/28 seeded checks)** in the published run. It checks expected row and duplicate counts, contract failures, quarantine counts, reconciliation outcomes, PDF page markers, and normalized text parity. This is a narrow correctness check on synthetic data, not a general accuracy claim, anomaly-recall estimate, or proof that Iragi's weighted quality score is valid. Competitor tools were not installed or run, so they have no runtime or exactness score here.
 
@@ -511,6 +512,33 @@ On this recorded machine and fixture, Iragi's measured advantage is functional b
 
 Run it with `python bench_suite.py --rows 100000 --excel-rows 25000 --reconcile-rows 10000 --chunksize 10000 --repeat 5`. It writes JSON results, workload and exactness charts, and English/French capability charts under `benchmarks/`. CI runs pytest; `bin/docs`, `python -m build`, and `python -m twine check dist/*` build the docs and distribution artifacts locally.
 
+## Real-World Example: Multi-Source Quality Audit
+
+[`examples/audit-qualite`](https://github.com/YannickMagayane/iragi/tree/main/examples/audit-qualite) is a complete, reproducible audit (documented in French) of three
+deliberately corrupted sources: a 2,500-row order CSV, a 5,000-row six-sheet Excel workbook and a
+22-table PDF. It chains `scan`, data contracts, PDF extraction, `reconcile_multi`, `batch_analyze` and
+`auto_clean`, then compares `auto_clean` with business-rule remediation: values are rebuilt from
+identities verified to the cent, unrepairable rows go to a reasoned quarantine, and every changed cell
+is logged. Originals are never modified.
+
+| Source | Raw score | After `auto_clean` | After business rules |
+| --- | ---: | ---: | ---: |
+| Orders CSV (2,500 rows) | 98.63 | 98.99 | **99.69** |
+| Excel `01_Ventes` (1,000 rows) | 97.47 | 97.40 | **100** |
+| All six Excel sheets | 74.62 – 97.63 | — | **100** |
+| PDF (22 tables) | 97.08 | — | unchanged (source document) |
+
+1,142 rows are quarantined (all already flagged `ERREUR` or `ANOMALIE` at the source) and 434 cells are
+corrected. `auto_clean` runs 15–30× faster, but it only fills empty cells: sentinel amounts and error
+tokens survive it.
+
+![Iragi quality score after cleaning](https://raw.githubusercontent.com/YannickMagayane/iragi/main/examples/audit-qualite/benchmarks/benchmark_scores.svg)
+
+![PDF extraction and cleaning median time](https://raw.githubusercontent.com/YannickMagayane/iragi/main/examples/audit-qualite/benchmarks/benchmark_pdf_remediation.svg)
+
+Measured with Iragi 0.6.4 on one machine; see the example's [README](https://github.com/YannickMagayane/iragi/blob/main/examples/audit-qualite/README.md) and
+[improvement log](https://github.com/YannickMagayane/iragi/blob/main/examples/audit-qualite/AMELIORATIONS.md). The example is excluded from the published package.
+
 ## Project Architecture
 
 The package separates file reading and analysis from orchestration and presentation. `scan`, `pdf`, and `reconcile` can be used independently; `all` composes them for combined workflows. The CLI is a thin entry point over the public Python APIs.
@@ -524,7 +552,7 @@ iragi/                         installable Python package
 ├── all/                       combined Scan/PDF analysis and batch orchestration
 └── cli/                       command-line interface
 tests/                         unit and integration tests, plus test fixtures
-examples/                      Python integrations and quickstart notebook
+examples/                      Python integrations, quickstart notebook, multi-source audit (audit-qualite/)
 benchmarks/                    benchmark runner, raw JSON results, generated SVG charts
 docs/source/                   Sphinx configuration, API reference, README guides, charts
 bin/                           build, test, publish, and documentation scripts
