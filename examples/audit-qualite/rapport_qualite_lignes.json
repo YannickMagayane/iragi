@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "source": "mon_fichier.csv",
+      "fichier": "mon_fichier.csv",
+      "onglet": "",
+      "format": "CSV",
+      "score": 98.63,
+      "statut": "Validé",
+      "manquants": 207,
+      "atypiques": 139,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Traiter 207 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 139 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.",
+      "score_apres": 99.69,
+      "statut_apres": "Validé",
+      "quarantaine": 294,
+      "corrections": 282
+    },
+    {
+      "source": "mon_fichier.xlsx · Synthese_Audit",
+      "fichier": "mon_fichier.xlsx",
+      "onglet": "Synthese_Audit",
+      "format": "EXCEL",
+      "score": 74.62,
+      "statut": "Rejeté",
+      "manquants": 29,
+      "atypiques": 0,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Traiter 29 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets.",
+      "score_apres": 100.0,
+      "statut_apres": "Validé",
+      "quarantaine": 0,
+      "corrections": 0
+    },
+    {
+      "source": "mon_fichier.xlsx · 01_Ventes",
+      "fichier": "mon_fichier.xlsx",
+      "onglet": "01_Ventes",
+      "format": "EXCEL",
+      "score": 97.47,
+      "statut": "Validé",
+      "manquants": 89,
+      "atypiques": 107,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Traiter 89 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 107 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.",
+      "score_apres": 100.0,
+      "statut_apres": "Validé",
+      "quarantaine": 169,
+      "corrections": 31
+    },
+    {
+      "source": "mon_fichier.xlsx · 02_Logistique",
+      "fichier": "mon_fichier.xlsx",
+      "onglet": "02_Logistique",
+      "format": "EXCEL",
+      "score": 97.41,
+      "statut": "Validé",
+      "manquants": 98,
+      "atypiques": 108,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Traiter 98 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 108 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.",
+      "score_apres": 100.0,
+      "statut_apres": "Validé",
+      "quarantaine": 165,
+      "corrections": 35
+    },
+    {
+      "source": "mon_fichier.xlsx · 03_Finance",
+      "fichier": "mon_fichier.xlsx",
+      "onglet": "03_Finance",
+      "format": "EXCEL",
+      "score": 97.33,
+      "statut": "Validé",
+      "manquants": 113,
+      "atypiques": 109,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Traiter 113 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 109 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.",
+      "score_apres": 100.0,
+      "statut_apres": "Validé",
+      "quarantaine": 173,
+      "corrections": 27
+    },
+    {
+      "source": "mon_fichier.xlsx · 04_IT_Systemes",
+      "fichier": "mon_fichier.xlsx",
+      "onglet": "04_IT_Systemes",
+      "format": "EXCEL",
+      "score": 97.36,
+      "statut": "Validé",
+      "manquants": 100,
+      "atypiques": 110,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Traiter 100 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 110 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.",
+      "score_apres": 100.0,
+      "statut_apres": "Validé",
+      "quarantaine": 170,
+      "corrections": 30
+    },
+    {
+      "source": "mon_fichier.xlsx · 05_Marketing",
+      "fichier": "mon_fichier.xlsx",
+      "onglet": "05_Marketing",
+      "format": "EXCEL",
+      "score": 97.63,
+      "statut": "Validé",
+      "manquants": 102,
+      "atypiques": 96,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Traiter 102 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 96 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.",
+      "score_apres": 100.0,
+      "statut_apres": "Validé",
+      "quarantaine": 171,
+      "corrections": 29
+    },
+    {
+      "source": "mon_fichier.pdf",
+      "fichier": "mon_fichier.pdf",
+      "onglet": "",
+      "format": "PDF",
+      "score": 97.08,
+      "statut": "Validé",
+      "manquants": 0,
+      "atypiques": 15,
+      "doublons": 0,
+      "dates_invalides": 0,
+      "recommandations": "Vérifier 15 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.",
+      "score_apres": null,
+      "statut_apres": "Inchangé",
+      "quarantaine": 0,
+      "corrections": 0
+    }
+  ],
+  "meta": [
+    {
+      "label": "Généré par",
+      "value": "bin/build_html_report.py v0.7.1"
+    },
+    {
+      "label": "Entrée",
+      "value": "rapport_qualite_consolide.json"
+    },
+    {
+      "label": "Remédiation",
+      "value": "rapport_remediation.json"
+    },
+    {
+      "label": "Moteur",
+      "value": "Iragi 0.6.4"
+    },
+    {
+      "label": "Audit du",
+      "value": "2026-12-21T23:19:17.262056"
+    },
+    {
+      "label": "Construit le",
+      "value": "2026-12-21T23:19:53"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ include benchmarks/results.json
 include benchmarks/*.svg
 
 recursive-include examples *.ipynb
+# Audit deliverable: data, reports and outputs stay in the repository, not in the package
+prune examples/audit-qualite
 
 recursive-include iragi *.py
 

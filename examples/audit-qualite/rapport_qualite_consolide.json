@@ -1,0 +1,184 @@
+{
+  "audit_timestamp": "2026-12-21T23:19:17.262056",
+  "iragi_version": "0.6.4",
+  "deliverable_version": "0.7.1",
+  "acceptance_threshold": 80.0,
+  "files_analyzed_count": 8,
+  "files": [
+    {
+      "file_name": "mon_fichier.csv",
+      "file_type": "csv",
+      "success": true,
+      "error": null,
+      "quality_score": 98.63,
+      "status": "Accepted",
+      "counts": {
+        "missing_values": 207,
+        "duplicate_rows": 0,
+        "outliers": 139,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "207 valeurs nulles",
+        "139 valeurs atypiques"
+      ],
+      "recommendations": [
+        "Handle missing values: 207 null cells found. Consider imputation (mean/median) or dropping empty records.",
+        "Audit statistical outliers: 139 numerical values exceed 1.5x IQR boundaries."
+      ]
+    },
+    {
+      "file_name": "mon_fichier.xlsx [Sheet: Synthese_Audit]",
+      "file_type": "excel",
+      "success": true,
+      "error": null,
+      "quality_score": 74.62,
+      "status": "Rejected",
+      "counts": {
+        "missing_values": 29,
+        "duplicate_rows": 0,
+        "outliers": 0,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "29 valeurs nulles"
+      ],
+      "recommendations": [
+        "Handle missing values: 29 null cells found. Consider imputation (mean/median) or dropping empty records."
+      ]
+    },
+    {
+      "file_name": "mon_fichier.xlsx [Sheet: 01_Ventes]",
+      "file_type": "excel",
+      "success": true,
+      "error": null,
+      "quality_score": 97.47,
+      "status": "Accepted",
+      "counts": {
+        "missing_values": 89,
+        "duplicate_rows": 0,
+        "outliers": 107,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "89 valeurs nulles",
+        "107 valeurs atypiques"
+      ],
+      "recommendations": [
+        "Handle missing values: 89 null cells found. Consider imputation (mean/median) or dropping empty records.",
+        "Audit statistical outliers: 107 numerical values exceed 1.5x IQR boundaries."
+      ]
+    },
+    {
+      "file_name": "mon_fichier.xlsx [Sheet: 02_Logistique]",
+      "file_type": "excel",
+      "success": true,
+      "error": null,
+      "quality_score": 97.41,
+      "status": "Accepted",
+      "counts": {
+        "missing_values": 98,
+        "duplicate_rows": 0,
+        "outliers": 108,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "98 valeurs nulles",
+        "108 valeurs atypiques"
+      ],
+      "recommendations": [
+        "Handle missing values: 98 null cells found. Consider imputation (mean/median) or dropping empty records.",
+        "Audit statistical outliers: 108 numerical values exceed 1.5x IQR boundaries."
+      ]
+    },
+    {
+      "file_name": "mon_fichier.xlsx [Sheet: 03_Finance]",
+      "file_type": "excel",
+      "success": true,
+      "error": null,
+      "quality_score": 97.33,
+      "status": "Accepted",
+      "counts": {
+        "missing_values": 113,
+        "duplicate_rows": 0,
+        "outliers": 109,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "113 valeurs nulles",
+        "109 valeurs atypiques"
+      ],
+      "recommendations": [
+        "Handle missing values: 113 null cells found. Consider imputation (mean/median) or dropping empty records.",
+        "Audit statistical outliers: 109 numerical values exceed 1.5x IQR boundaries."
+      ]
+    },
+    {
+      "file_name": "mon_fichier.xlsx [Sheet: 04_IT_Systemes]",
+      "file_type": "excel",
+      "success": true,
+      "error": null,
+      "quality_score": 97.36,
+      "status": "Accepted",
+      "counts": {
+        "missing_values": 100,
+        "duplicate_rows": 0,
+        "outliers": 110,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "100 valeurs nulles",
+        "110 valeurs atypiques"
+      ],
+      "recommendations": [
+        "Handle missing values: 100 null cells found. Consider imputation (mean/median) or dropping empty records.",
+        "Audit statistical outliers: 110 numerical values exceed 1.5x IQR boundaries."
+      ]
+    },
+    {
+      "file_name": "mon_fichier.xlsx [Sheet: 05_Marketing]",
+      "file_type": "excel",
+      "success": true,
+      "error": null,
+      "quality_score": 97.63,
+      "status": "Accepted",
+      "counts": {
+        "missing_values": 102,
+        "duplicate_rows": 0,
+        "outliers": 96,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "102 valeurs nulles",
+        "96 valeurs atypiques"
+      ],
+      "recommendations": [
+        "Handle missing values: 102 null cells found. Consider imputation (mean/median) or dropping empty records.",
+        "Audit statistical outliers: 96 numerical values exceed 1.5x IQR boundaries."
+      ]
+    },
+    {
+      "file_name": "mon_fichier.pdf",
+      "file_type": "pdf",
+      "success": true,
+      "error": null,
+      "quality_score": 97.08,
+      "status": "Accepted",
+      "counts": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 15,
+        "invalid_dates": 0
+      },
+      "issues": [
+        "15 valeurs atypiques"
+      ],
+      "recommendations": [
+        "Audit statistical outliers: 3 numerical values exceed 1.5x IQR boundaries.",
+        "Dataset passes all quality checks. No immediate cleaning actions required.",
+        "Audit statistical outliers: 1 numerical values exceed 1.5x IQR boundaries.",
+        "Audit statistical outliers: 2 numerical values exceed 1.5x IQR boundaries."
+      ]
+    }
+  ]
+}

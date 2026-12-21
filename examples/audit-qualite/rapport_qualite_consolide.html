@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport d'audit qualité — Iragi (livrable v0.7.1)</title>
+<style>
+  :root { --ink:#172A25; --muted:#5d6b65; --line:#D7DED8; --bg:#F2F4F0; --ok:#187A5A; --bad:#C65345; --warn:#A86F12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px; }
+  .eyebrow { color:var(--ok); font-weight:700; font-size:12px; letter-spacing:.08em; }
+  h1 { font-family:Georgia, serif; font-weight:400; font-size:32px; margin:4px 0 8px; }
+  .lead { color:var(--muted); margin:0 0 24px; max-width:75ch; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:24px; }
+  .kpi, .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .label { color:var(--muted); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+  .value { font-family:Georgia, serif; font-size:28px; font-variant-numeric:tabular-nums; }
+  .card { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-size:12px; font-weight:600; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .bar { display:inline-block; width:60px; height:6px; background:var(--line); border-radius:3px; margin-right:8px; vertical-align:middle; }
+  .bar span { display:block; height:100%; border-radius:3px; }
+  .bar .ok { background:var(--ok); } .bar .bad { background:var(--bad); } .bar .warn { background:var(--warn); }
+  .pill { font-size:12px; font-weight:600; white-space:nowrap; }
+  .pill.ok { color:var(--ok); } .pill.bad { color:var(--bad); } .pill.warn { color:var(--warn); }
+  footer { color:var(--muted); font-size:12px; margin-top:16px; }
+  @media print { body { background:#fff; } .kpi, .card { border-color:#bbb; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">IRAGI · RAPPORT D'AUDIT</div>
+  <h1>État de santé des données</h1>
+  <p class="lead">7 sources sur 8 atteignent le seuil d&#x27;acceptation de 80/100 ; à reprendre : mon_fichier.xlsx · Synthese_Audit. Après remédiation par règles métier, 8/8 sont validées et 6 atteignent 100/100 ; 1 142 lignes irréparables sont isolées en quarantaine.</p>
+  <section class="kpis"><div class="kpi"><div class="label">Sources validées</div><div class="value">7/8</div></div><div class="kpi"><div class="label">Score moyen</div><div class="value">94,7</div></div><div class="kpi"><div class="label">Cellules vides</div><div class="value">738</div></div><div class="kpi"><div class="label">Valeurs atypiques</div><div class="value">684</div></div><div class="kpi"><div class="label">Score moyen après remédiation</div><div class="value">99,6</div></div></section>
+  <section class="card">
+    <table>
+      <thead><tr><th>Source / onglet</th><th>Format</th><th class="num">Score /100</th><th>Statut</th>
+      <th class="num">Vides</th><th class="num">Atypiques</th><th class="num">Doublons</th>
+      <th class="num">Après remédiation</th><th class="num">Quarantaine</th><th>Recommandations</th></tr></thead>
+      <tbody><tr><td>mon_fichier.csv</td><td>CSV</td><td class="num"><span class="bar" aria-hidden="true"><span class="ok" style="width:98.6%"></span></span>98,63</td><td><span class="pill ok">✓ Validé</span></td><td class="num">207</td><td class="num">139</td><td class="num">0</td><td class="num">99,69</td><td class="num">294</td><td>Traiter 207 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 139 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.</td></tr><tr><td>mon_fichier.xlsx · Synthese_Audit</td><td>EXCEL</td><td class="num"><span class="bar" aria-hidden="true"><span class="bad" style="width:74.6%"></span></span>74,62</td><td><span class="pill bad">✕ Rejeté</span></td><td class="num">29</td><td class="num">0</td><td class="num">0</td><td class="num">100,00</td><td class="num">0</td><td>Traiter 29 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets.</td></tr><tr><td>mon_fichier.xlsx · 01_Ventes</td><td>EXCEL</td><td class="num"><span class="bar" aria-hidden="true"><span class="ok" style="width:97.5%"></span></span>97,47</td><td><span class="pill ok">✓ Validé</span></td><td class="num">89</td><td class="num">107</td><td class="num">0</td><td class="num">100,00</td><td class="num">169</td><td>Traiter 89 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 107 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.</td></tr><tr><td>mon_fichier.xlsx · 02_Logistique</td><td>EXCEL</td><td class="num"><span class="bar" aria-hidden="true"><span class="ok" style="width:97.4%"></span></span>97,41</td><td><span class="pill ok">✓ Validé</span></td><td class="num">98</td><td class="num">108</td><td class="num">0</td><td class="num">100,00</td><td class="num">165</td><td>Traiter 98 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 108 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.</td></tr><tr><td>mon_fichier.xlsx · 03_Finance</td><td>EXCEL</td><td class="num"><span class="bar" aria-hidden="true"><span class="ok" style="width:97.3%"></span></span>97,33</td><td><span class="pill ok">✓ Validé</span></td><td class="num">113</td><td class="num">109</td><td class="num">0</td><td class="num">100,00</td><td class="num">173</td><td>Traiter 113 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 109 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.</td></tr><tr><td>mon_fichier.xlsx · 04_IT_Systemes</td><td>EXCEL</td><td class="num"><span class="bar" aria-hidden="true"><span class="ok" style="width:97.4%"></span></span>97,36</td><td><span class="pill ok">✓ Validé</span></td><td class="num">100</td><td class="num">110</td><td class="num">0</td><td class="num">100,00</td><td class="num">170</td><td>Traiter 100 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 110 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.</td></tr><tr><td>mon_fichier.xlsx · 05_Marketing</td><td>EXCEL</td><td class="num"><span class="bar" aria-hidden="true"><span class="ok" style="width:97.6%"></span></span>97,63</td><td><span class="pill ok">✓ Validé</span></td><td class="num">102</td><td class="num">96</td><td class="num">0</td><td class="num">100,00</td><td class="num">171</td><td>Traiter 102 cellules vides : imputation (moyenne/médiane) ou suppression des enregistrements incomplets. Vérifier 96 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.</td></tr><tr><td>mon_fichier.pdf</td><td>PDF</td><td class="num"><span class="bar" aria-hidden="true"><span class="ok" style="width:97.1%"></span></span>97,08</td><td><span class="pill ok">✓ Validé</span></td><td class="num">0</td><td class="num">15</td><td class="num">0</td><td class="num">Inchangé</td><td class="num">0</td><td>Vérifier 15 valeurs atypiques (au-delà de 1,5 × IQR) avec le métier avant toute correction.</td></tr></tbody>
+    </table>
+  </section>
+  <footer>Livrable v0.7.1 · moteur Iragi 0.6.4 · audit du 2026-12-21 23:19:17 ·
+  seuil d'acceptation 80/100 · les valeurs atypiques sont des candidates à vérifier,
+  pas des erreurs certaines.</footer>
+</main>
+</body>
+</html>
