@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-21T23:07:24",
+  "deliverable_version": "0.7.0",
+  "iragi_version": "0.6.4",
+  "rules": "1. **Format normalization** — ``\"34,16 CDF\"`` or ``\"966,79 USD\"`` becomes ``34.16``.\n2. **Error tokens** — spreadsheet errors (``#REF!``, ``#NOM?``…), placeholders\n   (``INCONNU``, ``N/A_ERR``…) and sentinel values (``-999``, ``9.99e15``…) are\n   treated as unknown.\n3. **Reconstruction by business identity** — the files obey exact formulas:\n\n   * orders (CSV): ``Montant_Net_Paye = Prix_Unitaire × Unites × (1 − Remise_Pct) + Frais_Livraison``\n   * transactions (Excel): ``Total_TTC = Montant_HT × (1 + Taux_TVA)``\n\n   When exactly one term of the formula is unknown, it is solved for, then the\n   row is kept only if it satisfies the formula to the cent and the solved value\n   is plausible (positive, integer quantity, rate from the known set).\n4. **Quarantine** — a row with two or more unknown terms, or an unknown field\n   that no formula determines, is moved to the quarantine with its reason.\n5. **Summary sheet** — ``Synthese_Audit`` holds formulas whose values were never\n   computed; they are evaluated on the original sheets and written as values.",
+  "files": {
+    "csv": "donnees_nettoyees/commandes_nettoyees.csv",
+    "xlsx": "donnees_nettoyees/audit_nettoye.xlsx",
+    "quarantine": "donnees_nettoyees/quarantaine.xlsx",
+    "journal": "donnees_nettoyees/journal_corrections.csv"
+  },
+  "sources": {
+    "mon_fichier.csv": {
+      "kept": 2206,
+      "quarantined": 294,
+      "corrections": 282,
+      "score_after": 99.69,
+      "accepted_after": true,
+      "counts_after": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 34,
+        "invalid_dates": 0
+      },
+      "summary_formulas_evaluated": false
+    },
+    "mon_fichier.xlsx · 01_Ventes": {
+      "kept": 831,
+      "quarantined": 169,
+      "corrections": 31,
+      "score_after": 100.0,
+      "accepted_after": true,
+      "counts_after": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 0,
+        "invalid_dates": 0
+      },
+      "summary_formulas_evaluated": false
+    },
+    "mon_fichier.xlsx · 02_Logistique": {
+      "kept": 835,
+      "quarantined": 165,
+      "corrections": 35,
+      "score_after": 100.0,
+      "accepted_after": true,
+      "counts_after": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 0,
+        "invalid_dates": 0
+      },
+      "summary_formulas_evaluated": false
+    },
+    "mon_fichier.xlsx · 03_Finance": {
+      "kept": 827,
+      "quarantined": 173,
+      "corrections": 27,
+      "score_after": 100.0,
+      "accepted_after": true,
+      "counts_after": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 0,
+        "invalid_dates": 0
+      },
+      "summary_formulas_evaluated": false
+    },
+    "mon_fichier.xlsx · 04_IT_Systemes": {
+      "kept": 830,
+      "quarantined": 170,
+      "corrections": 30,
+      "score_after": 100.0,
+      "accepted_after": true,
+      "counts_after": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 0,
+        "invalid_dates": 0
+      },
+      "summary_formulas_evaluated": false
+    },
+    "mon_fichier.xlsx · 05_Marketing": {
+      "kept": 829,
+      "quarantined": 171,
+      "corrections": 29,
+      "score_after": 100.0,
+      "accepted_after": true,
+      "counts_after": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 0,
+        "invalid_dates": 0
+      },
+      "summary_formulas_evaluated": false
+    },
+    "mon_fichier.xlsx · Synthese_Audit": {
+      "kept": null,
+      "quarantined": 0,
+      "corrections": null,
+      "score_after": 100.0,
+      "accepted_after": true,
+      "counts_after": {
+        "missing_values": 0,
+        "duplicate_rows": 0,
+        "outliers": 0,
+        "invalid_dates": 0
+      },
+      "summary_formulas_evaluated": true
+    }
+  }
+}
