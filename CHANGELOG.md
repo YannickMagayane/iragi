@@ -1,5 +1,25 @@
 # Journal des versions
 
+## 0.7.1 — 2026-12-21
+
+Moteur inchangé : Iragi 0.6.4.
+
+### Benchmark
+- Nouvelle mesure de la remédiation : règles métier (`bin.remediate`) contre `auto_clean` d'Iragi
+  sur la même table brute, en temps et en score atteint (CSV : 98,99 contre 99,69 ;
+  Excel 01_Ventes : 97,40 contre 100).
+- L'extraction PDF, mesurée mais jamais tracée, a désormais son panneau.
+- Export des mesures brutes et du contexte d'exécution dans `benchmark_resultats.json`.
+- Axe du panneau des scores signalé comme tronqué ; légende déplacée hors des barres.
+- Étape 6 du notebook : tableau comparatif des deux méthodes de nettoyage.
+
+### Documentation
+- README réécrit : résultats, pipeline étape par étape, défauts relevés par source, règles de
+  remédiation, mesures du benchmark commentées, structure du code, limites connues.
+
+### Tests
+- 2 tests de plus pour le benchmark (36 au total).
+
 ## 0.7.0 — 2026-12-21
 
 Moteur inchangé : Iragi 0.6.4.

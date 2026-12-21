@@ -6,7 +6,7 @@ Run the scripts from the project root as modules, e.g.
 ``python -m bin.build_html_report``.
 """
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"
 """Version of this audit deliverable (scripts, notebook and reports)."""
 
 IRAGI_VERSION = "0.6.4"
